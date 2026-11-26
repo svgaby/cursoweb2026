@@ -111,6 +111,7 @@ form.addEventListener('submit', function(e) {
 
     if (formularioValido) {
         document.getElementById('mensaje-final').textContent = '¡Formulario enviado con éxito!';
-        form.reset();
+        form.submit();
+       // form.reset();
     }
 });

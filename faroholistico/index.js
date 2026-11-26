@@ -4,7 +4,7 @@ import express from "express";
 // import {rutasProductos} from "./src/routes/productos.routes.js";
 import session from "express-session";
 import {rateLimit} from "express-rate-limit";
-
+import inscripcionRoutes from "./src/routes/inscripcion.routes.js";
 
 const app = express();
 const limitador = rateLimit({
@@ -31,10 +31,22 @@ app.use(session({
 
 
 
-app.use((req,res)=>{
+/* app.use((req,res)=>{
     res.send("error 404 --- Pagina Inexistente ---");
+});
+ */
+//app.listen(process.env.PORT, () => {
+//    console.log(`Servidor activo en http//:localhost:${process.env.PORT}`)
+//});
+//////////////////////////////////////
+// 2. REGISTRAR LA RUTA EN EXPRESS (¡Aquí se conecta con /api/inscripcion!)
+app.use('/api/inscripcion', inscripcionRoutes);
+
+// 3. EL MANEJADOR 404 DEBE IR SIEMPRE AL FINAL
+app.use((req, res) => {
+    res.status(404).send("Error 404 --- Página Inexistente ---");
 });
 
 app.listen(process.env.PORT, () => {
-    console.log(`Servidor activo en http//:localhost:${process.env.PORT}`)
+    console.log(`Servidor activo en http://localhost:${process.env.PORT}`);
 });
