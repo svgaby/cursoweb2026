@@ -3,25 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>¡Inscripción Exitosa! - El Faro Holístico</title>
+    <title id="inscripcionOk">¡Inscripción Exitosa! - El Faro Holístico</title>
+     <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Cinzel, Lora & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Hoja de estilos externa -->
+   
     <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-    <header class="encabezado">
-        <div class="logo-titulo">
-            <img src="img/file.svg" alt="Logo El Faro Holístico" class="logo">
-            <h1>FARO HOLISTICO</h1>
-            <h1>Servicios y Biocosmética</h1>
-        </div>
-        <nav class="botonera">
-            <ul>
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="historia.html">Historia</a></li>
-                <li><a href="catalogo.html" class="activo">Productos</a></li>
-                <li><a href="formulario.html">Formulario</a></li>
-            </ul>
-        </nav>
-    </header>
+   
 
     <main class="contenedor-principal" style="text-align: center; padding: 4rem 1rem;">
         <h2>✨ ¡Inscripción Recibida con Éxito! ✨</h2>
@@ -32,8 +26,20 @@
         <a href="index.html" class="btn-ir-formulario" style="display: inline-block; padding: 0.8rem 1.5rem; text-decoration: none; border-radius: 5px;">Volver al Inicio</a>
     </main>
 
-    <footer class="pie-pagina">
-        <p>Creación Lord Sgon &copy; 2026 - El Faro Holístico</p>
+     <footer class="border-t border-goldSoft/25 bg-sand/50 py-10 px-4">
+        <div class="max-w-4xl mx-auto text-center space-y-4">
+            <p class="font-cinzel text-lg tracking-[0.2em] text-earth font-medium">FARO HOLÍSTICO</p>
+            <p class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-earthLight leading-loose">
+                Sesiones Individuales &bull; Terapias Holísticas &bull; Aromaterapia &bull; Biocosmética Natural &bull; Talleres
+            </p>
+            <div class="pt-3 flex items-center justify-center gap-6 text-xs text-earthLight">
+                <a href="mailto:faro.sanacion@gmail.com" class="hover:text-earth transition-colors">✉︎ faro.sanacion@gmail.com</a>
+                <span>&bull;</span>
+                <a href="https://www.instagram.com/faro_holistico/" target="_blank" rel="noopener noreferrer" class="hover:text-earth transition-colors">🅾 @faro_holistico</a>
+                <span>&bull;</span>
+                <a href="https://wa.me/5491166790489" target="_blank" rel="noopener noreferrer" class="hover:text-earth transition-colors">✆ 11-6679-0489</a>
+            </div>
+        </div>
     </footer>
 </body>
 </html>

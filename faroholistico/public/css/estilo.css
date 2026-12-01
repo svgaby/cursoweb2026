@@ -1,17 +1,21 @@
-/* Estilos para el Catálogo y Buscador */
+/* ==========================================================================
+   ESTILOS GENERALES - FARO HOLÍSTICO
+   ========================================================================== */
 
 /* Reseteo básico y variables de color */
 :root {
-    --color-primario: #3b5946;
-    /* Verde bosque / salvia oscuro */
-    --color-secundario: #6b8e78;
-    /* Verde salvia suave */
-    --color-acento: #c59b5f;
-    /* Dorado cálido / luz de faro */
-    --color-fondo: #f7f5f0;
-    /* Crema natural / papel */
-    --color-texto: #2c3531;
-    /* Gris oscuro cálido */
+    --color-primario: #3b5946;        /* Verde bosque / salvia oscuro */
+    --color-secundario: #6b8e78;      /* Verde salvia suave */
+    --color-acento: #c59b5f;          /* Dorado cálido / luz de faro */
+    --color-acento-brillo: #e6c994;   /* Dorado claro / destello */
+    --color-fondo: #f7f5f0;           /* Crema natural / papel */
+    --color-crema-calido: #faf6f0;    /* Crema cálido */
+    --color-arena: #efe6d8;           /* Arena suave */
+    --color-piedra: #e4d8c5;          /* Piedra cálida */
+    --color-tierra: #5c432e;          /* Marrón tierra */
+    --color-tierra-oscura: #3e2b1c;   /* Marrón tierra oscuro */
+    --color-tierra-clara: #8a6d53;    /* Marrón tierra claro */
+    --color-texto: #2c3531;           /* Gris oscuro cálido */
     --color-blanco: #ffffff;
 }
 
@@ -22,16 +26,452 @@
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: var(--color-fondo);
-    color: var(--color-texto);
+    background-color: var(--color-crema-calido);
+    background-image:
+        radial-gradient(at 15% 15%, rgba(230, 201, 148, 0.25) 0px, transparent 50%),
+        radial-gradient(at 85% 30%, rgba(220, 228, 226, 0.35) 0px, transparent 55%),
+        radial-gradient(at 50% 85%, rgba(228, 216, 197, 0.4) 0px, transparent 60%);
+    color: var(--color-tierra);
+    font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
-/* Encabezado y Logo */
+/* ==========================================================================
+   TEXTURAS, TARJETAS GLASS Y ANIMACIONES GLOBALES
+   ========================================================================== */
+
+/* Patrón de piedra orgánica muy sutil */
+.stone-texture {
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238a6d53' fill-opacity='0.04' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+/* Tarjetas con efecto cristal cálido translúcido */
+.glass-card {
+    background: rgba(255, 252, 247, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(197, 155, 95, 0.3);
+    box-shadow: 0 12px 35px -10px rgba(92, 67, 46, 0.08);
+}
+
+/* Animación suave de destello del faro */
+@keyframes pulseLight {
+    0%, 100% {
+        opacity: 0.75;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+.lighthouse-beam {
+    animation: pulseLight 4.5s ease-in-out infinite;
+    transform-origin: center;
+}
+
+/* Animación de entrada suave */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+}
+
+/* ==========================================================================
+   ESTILOS DEL PERGAMINO INTERACTIVO (INDEX.HTML)
+   ========================================================================== */
+
+.pergamino-filtro-oculto {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.pergamino-contenedor {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    filter: drop-shadow(0 16px 28px rgba(62, 43, 28, 0.18));
+}
+
+.pergamino-rodillo {
+    width: 100%;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 5;
+    cursor: pointer;
+}
+
+.pergamino-madera {
+    flex: 1;
+    height: 22px;
+    background: linear-gradient(
+        180deg,
+        #8a6d53 0%,
+        #5c432e 35%,
+        #3e2b1c 80%,
+        #291b10 100%
+    );
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.55);
+    box-shadow: 0 4px 10px rgba(62, 43, 28, 0.35);
+}
+
+.pergamino-remate {
+    width: 32px;
+    height: 28px;
+    background: linear-gradient(
+        180deg,
+        #e6c994 0%,
+        #c59b5f 48%,
+        #8c6832 90%,
+        #5c431c 100%
+    );
+    border: 1px solid #6e5023;
+    box-shadow: 0 3px 8px rgba(62, 43, 28, 0.35);
+    position: relative;
+}
+
+.pergamino-remate-izq {
+    border-radius: 10px 3px 3px 10px;
+}
+
+.pergamino-remate-der {
+    border-radius: 3px 10px 10px 3px;
+}
+
+.pergamino-remate::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    width: 4px;
+    background: #6e5023;
+}
+
+.pergamino-remate-izq::after {
+    right: 5px;
+}
+
+.pergamino-remate-der::after {
+    left: 5px;
+}
+
+.pergamino-cuerpo {
+    width: calc(100% - 72px);
+    background-color: #f5e9d3;
+    position: relative;
+    overflow: hidden;
+    opacity: 1;
+    transition: height 0.75s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.55s ease;
+    box-shadow:
+        inset 0 18px 24px -12px rgba(62, 43, 28, 0.42),
+        inset 0 -18px 24px -12px rgba(62, 43, 28, 0.42);
+}
+
+.pergamino-papel-textura {
+    position: absolute;
+    inset: 0;
+    background: #f5e9d3;
+    filter: url(#textura-pergamino);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.pergamino-papel-sombra {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(138, 109, 83, 0.3) 0%, transparent 7%, transparent 93%, rgba(138, 109, 83, 0.3) 100%),
+        radial-gradient(ellipse at center, transparent 58%, rgba(138, 109, 83, 0.24) 100%);
+    border-left: 1px solid rgba(197, 155, 95, 0.5);
+    border-right: 1px solid rgba(197, 155, 95, 0.5);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.pergamino-contenido {
+    position: relative;
+    z-index: 3;
+    padding: 2.8rem 3.2rem 3rem;
+    font-family: 'Lora', Georgia, serif;
+    color: var(--color-tierra-oscura);
+}
+
+.pergamino-cabecera {
+    text-align: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(197, 155, 95, 0.45);
+    padding-bottom: 1.3rem;
+}
+
+.pergamino-ornamento {
+    display: block;
+    color: var(--color-acento);
+    font-size: 0.9rem;
+    letter-spacing: 0.25em;
+    margin-bottom: 0.5rem;
+}
+
+.pergamino-cabecera h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.55rem, 3.5vw, 2.2rem);
+    font-weight: 600;
+    color: var(--color-tierra-oscura);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.pergamino-subtitulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--color-tierra);
+    margin-top: 0.3rem;
+}
+
+.pergamino-narrativa p {
+    font-size: 1.04rem;
+    line-height: 1.85;
+    margin-bottom: 1.35rem;
+    text-align: justify;
+    hyphens: auto;
+    color: var(--color-tierra-oscura);
+}
+
+.pergamino-primer-parrafo::first-letter {
+    float: left;
+    font-family: 'Cinzel', serif;
+    font-size: 3.5rem;
+    line-height: 0.82;
+    padding-right: 0.65rem;
+    padding-top: 0.2rem;
+    color: #8a2c24;
+    font-weight: 700;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.pergamino-pie {
+    margin-top: 2.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.pergamino-sello-lacre {
+    width: 74px;
+    height: 74px;
+    border-radius: 50% 48% 52% 49% / 49% 52% 48% 51%;
+    background: radial-gradient(circle at 35% 30%, #b03a2e 0%, #8a2c24 55%, #591813 100%);
+    box-shadow:
+        0 6px 14px rgba(62, 43, 28, 0.38),
+        inset 0 2px 4px rgba(255, 255, 255, 0.28),
+        inset 0 -3px 6px rgba(38, 8, 6, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-4deg);
+    transition: transform 0.35s ease;
+}
+
+.pergamino-sello-lacre:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.pergamino-sello-interno {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(245, 233, 211, 0.5);
+    box-shadow: inset 0 1px 3px rgba(38, 8, 6, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(245, 233, 211, 0.9);
+}
+
+.pergamino-icono-faro {
+    width: 32px;
+    height: 32px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pergamino-icono-faro .pergamino-faro-cupula {
+    fill: currentColor;
+}
+
+.pergamino-firma {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--color-tierra);
+}
+
+.pergamino-icono-boton {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.4s ease;
+}
+
+.enrollado-icono {
+    transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   ESTILOS DEL CATÁLOGO (CATALOGO.HTML)
+   ========================================================================== */
+
+.grid-tarjetas {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.tarjeta-catalogo {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.tarjeta-catalogo:hover {
+    transform: translateY(-2px);
+    border-color: rgba(197, 155, 95, 0.65);
+    box-shadow: 0 16px 38px -12px rgba(92, 67, 46, 0.14);
+}
+
+.mensaje-oculto {
+    display: none;
+}
+
+/* ==========================================================================
+   ESTILOS DEL FORMULARIO DE COMPRADORES (FORMULARIO.HTML)
+   ========================================================================== */
+
+.campo {
+    margin-bottom: 1.15rem;
+}
+
+.campo label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-tierra);
+    margin-bottom: 0.45rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 0.78rem 1rem;
+    background-color: rgba(250, 246, 240, 0.92);
+    border: 1px solid var(--color-piedra);
+    border-radius: 1rem;
+    color: var(--color-tierra-oscura);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.92rem;
+    box-sizing: border-box;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: rgba(138, 109, 83, 0.68);
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    outline: none;
+    background-color: #fffdf9;
+    border-color: var(--color-acento);
+    box-shadow: 0 0 0 3px rgba(197, 155, 95, 0.18);
+}
+
+.error {
+    color: #9b2c2c;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-top: 0.35rem;
+    display: block;
+}
+
+.exito {
+    color: #2f5e3a;
+    background-color: rgba(220, 228, 226, 0.55);
+    border: 1px solid rgba(47, 94, 58, 0.25);
+    border-radius: 1rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.85rem 1.1rem;
+    margin-top: 1.25rem;
+}
+
+.exito:empty {
+    display: none;
+}
+
+.btn-enviar-pedido {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.85rem;
+    background-color: var(--color-tierra);
+    color: var(--color-crema-calido);
+    border: 1px solid rgba(197, 155, 95, 0.45);
+    border-radius: 9999px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    box-shadow: 0 6px 16px -4px rgba(62, 43, 28, 0.25);
+    transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn-enviar-pedido:hover {
+    background-color: var(--color-tierra-oscura);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px -6px rgba(62, 43, 28, 0.32);
+}
+
+/* ==========================================================================
+   ESTILOS BASE COMPLEMENTARIOS (ENCABEZADOS, TARJETAS CLÁSICAS Y BOTONES)
+   ========================================================================== */
+
 .encabezado {
     background-color: var(--color-primario);
     color: var(--color-blanco);
@@ -64,7 +504,6 @@ body {
     color: var(--color-fondo);
 }
 
-/* Barra Botonera */
 .botonera ul {
     list-style: none;
     display: flex;
@@ -91,7 +530,6 @@ body {
     font-weight: 600;
 }
 
-/* Contenido Principal */
 .contenedor-principal {
     max-width: 900px;
     margin: 2.5rem auto;
@@ -99,9 +537,12 @@ body {
     flex: 1;
 }
 
-.seccion-historia {
+.seccion-historia,
+.seccion-busqueda,
+.seccion-catalogo,
+.seccion-seleccion {
     background-color: var(--color-blanco);
-    padding: 2.5rem;
+    padding: 2rem 2.5rem;
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
     border-top: 5px solid var(--color-secundario);
@@ -129,7 +570,6 @@ body {
     text-align: justify;
 }
 
-/* Botón hacia el catálogo */
 .llamado-accion {
     text-align: center;
     margin-top: 2rem;
@@ -151,7 +591,6 @@ body {
     color: var(--color-texto);
 }
 
-/* Sección Contacto */
 .info-contacto {
     background-color: #ece8df;
     padding: 1.5rem 2rem;
@@ -169,7 +608,6 @@ body {
     font-size: 0.95rem;
 }
 
-/* Footer */
 .pie-pagina {
     background-color: var(--color-primario);
     color: var(--color-fondo);
@@ -177,17 +615,6 @@ body {
     padding: 1.2rem;
     font-size: 0.9rem;
     margin-top: auto;
-}
-
-.seccion-busqueda,
-.seccion-catalogo,
-.seccion-seleccion {
-    background-color: var(--color-blanco);
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    margin-bottom: 2rem;
-    border-top: 5px solid var(--color-secundario);
 }
 
 .controles-filtro {
@@ -205,13 +632,6 @@ body {
     font-size: 1rem;
     flex: 1;
     min-width: 200px;
-}
-
-.grid-tarjetas {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.5rem;
-    margin-top: 1.5rem;
 }
 
 .tarjeta {
@@ -277,10 +697,6 @@ body {
     background-color: #4a7c59;
 }
 
-.mensaje-oculto {
-    display: none;
-}
-
 #mensaje-error-busqueda {
     color: #b33939;
     margin-top: 1rem;
@@ -304,9 +720,31 @@ body {
     font-weight: 600;
 }
 
-#form-comprador {
-    font-family: Arial, sans-serif;
-    max-width: 500px;
-    margin: 20px auto;
-    padding: 15px;
+/* ==========================================================================
+   RESPONSIVE (PANTALLAS PEQUEÑAS)
+   ========================================================================== */
+
+@media (max-width: 640px) {
+    .pergamino-cuerpo {
+        width: calc(100% - 44px);
+    }
+
+    .pergamino-remate {
+        width: 22px;
+        height: 24px;
+    }
+
+    .pergamino-madera {
+        height: 18px;
+    }
+
+    .pergamino-contenido {
+        padding: 2rem 1.35rem 2.4rem;
+    }
+
+    .pergamino-narrativa p {
+        font-size: 0.98rem;
+        line-height: 1.72;
+        text-align: left;
+    }
 }

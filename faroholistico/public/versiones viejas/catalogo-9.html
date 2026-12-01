@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos y Productos | Faro Holístico</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Cinzel, Lora & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF6F0',
+                        sand: '#EFE6D8',
+                        stoneWarm: '#E4D8C5',
+                        earth: '#5C432E',
+                        earthDark: '#3E2B1C',
+                        earthLight: '#8A6D53',
+                        goldSoft: '#C59B5F',
+                        goldGlow: '#E6C994',
+                        seaMist: '#DCE4E2'
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        serifElegant: ['Cormorant Garamond', 'serif'],
+                        lora: ['Lora', 'serif'],
+                        sansClean: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Textura sutil de piedra cálida y papel artesanal */
+        body {
+            background-color: #FAF6F0;
+            background-image:
+                radial-gradient(at 15% 15%, rgba(230, 201, 148, 0.25) 0px, transparent 50%),
+                radial-gradient(at 85% 30%, rgba(220, 228, 226, 0.35) 0px, transparent 55%),
+                radial-gradient(at 50% 85%, rgba(228, 216, 197, 0.4) 0px, transparent 60%);
+            color: #5C432E;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Patrón de piedra orgánica muy sutil */
+        .stone-texture {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238a6d53' fill-opacity='0.04' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        /* Tarjetas con efecto cristal cálido translúcido */
+        .glass-card {
+            background: rgba(255, 252, 247, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(197, 155, 95, 0.3);
+            box-shadow: 0 12px 35px -10px rgba(92, 67, 46, 0.08);
+        }
+
+        /* Columna vertical (una tarjeta debajo de otra, estilo Divi) */
+        .grid-tarjetas {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .tarjeta-catalogo {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .tarjeta-catalogo:hover {
+            transform: translateY(-2px);
+            border-color: rgba(197, 155, 95, 0.65);
+            box-shadow: 0 16px 38px -12px rgba(92, 67, 46, 0.14);
+        }
+
+        .mensaje-oculto {
+            display: none;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="stone-texture min-h-screen flex flex-col justify-between selection:bg-goldSoft/30 selection:text-earthDark">
+
+    <!-- Notificación Flotante (Toast) -->
+    <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-earthDark text-cream px-5 py-3 rounded-full shadow-xl border border-goldSoft/40 flex items-center gap-2.5 text-sm font-medium">
+            <svg class="w-4 h-4 text-goldGlow shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span id="toast-message">Selección actualizada</span>
+        </div>
+    </div>
+
+    <!-- Barra de Navegación Minimalista Unificada -->
+    <nav class="sticky top-0 z-40 bg-cream/85 backdrop-blur-md border-b border-goldSoft/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2.5 group">
+                <svg class="w-7 h-7 text-earth transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none">
+                    <path d="M32 6L33.5 11M22 10L25 14M42 10L39 14M16 18L21 20M48 18L43 20" stroke="#C59B5F" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M27 42L29 22H35L37 42H27Z" fill="#EFE6D8" stroke="#5C432E" stroke-width="2"/>
+                    <rect x="28" y="16" width="8" height="6" rx="1" fill="#E6C994" stroke="#5C432E" stroke-width="1.8"/>
+                    <path d="M26 16L32 10L38 16H26Z" fill="#5C432E"/>
+                    <path d="M32 38C28 43 27 49 32 54C37 49 36 43 32 38Z" fill="#FAF6F0" stroke="#5C432E" stroke-width="1.8"/>
+                    <path d="M26 42C20 44 18 49 23 54C27 53 30 49 32 54" stroke="#5C432E" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M38 42C44 44 46 49 41 54C37 53 34 49 32 54" stroke="#5C432E" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span class="font-cinzel text-sm sm:text-base tracking-widest font-semibold text-earth">FARO HOLÍSTICO</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-7 text-xs uppercase tracking-widest font-medium text-earthLight">
+                <a href="index.html" class="hover:text-earth transition-colors">Inicio</a>
+                <a href="index.html#historia" class="hover:text-earth transition-colors">Historia</a>
+                <a href="catalogo.html" class="text-earth font-semibold border-b border-goldSoft pb-0.5 transition-colors">Productos</a>
+                <a href="formulario.html" class="hover:text-earth transition-colors">Formulario</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <a href="https://wa.me/5491166790489?text=Hola%20Faro%20Hol%C3%ADstico%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 bg-earth hover:bg-earthDark text-cream text-xs uppercase tracking-wider font-medium px-4 py-2.5 rounded-full transition-all shadow-sm hover:shadow">
+                    <span>WhatsApp</span>
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                </a>
+
+                <a href="https://www.instagram.com/faro_holistico/" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 bg-earth hover:bg-earthDark text-cream text-xs uppercase tracking-wider font-medium px-4 py-2.5 rounded-full transition-all shadow-sm hover:shadow">
+                    <span class="hidden sm:inline">Instagram</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="catalogo-principal" class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-16 sm:pt-12 sm:pb-24 space-y-12 sm:space-y-16">
+
+        <!-- Cabecera -->
+        <header class="text-center space-y-3 animate-fade-up">
+            <span class="text-xs uppercase tracking-[0.28em] text-goldSoft font-semibold">Servicios y Biocosmética</span>
+            <h1 class="font-cinzel text-3xl sm:text-5xl font-medium tracking-[0.12em] text-earth">
+                CURSOS Y PRODUCTOS
+            </h1>
+            <p class="font-serifElegant text-lg sm:text-xl text-earthLight italic max-w-2xl mx-auto">
+                “Propuestas holísticas, formulaciones naturales y encuentros formativos concebidos con cuidado artesanal.”
+            </p>
+        </header>
+
+        <!-- Sección de Búsqueda y Filtros -->
+        <section aria-labelledby="titulo-buscador" class="glass-card rounded-3xl p-6 sm:p-8">
+            <div class="text-center mb-5">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-earthLight font-semibold">Explorar Propuesta</span>
+                <h2 id="titulo-buscador" class="font-cinzel text-xl sm:text-2xl text-earth mt-1">Buscador y Filtros</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+                <div class="sm:col-span-7">
+                    <label for="input-buscar" class="sr-only">Buscar servicio, producto o curso</label>
+                    <input type="text" id="input-buscar" placeholder="Buscar servicio, producto o curso..."
+                           class="w-full px-4 py-3 rounded-2xl bg-cream/90 border border-stoneWarm text-sm text-earth placeholder:text-earthLight/70 focus:outline-none focus:border-goldSoft transition-colors">
+                </div>
+                <div class="sm:col-span-5">
+                    <label for="select-categoria" class="sr-only">Filtrar por categoría</label>
+                    <select id="select-categoria"
+                            class="w-full px-4 py-3 rounded-2xl bg-cream/90 border border-stoneWarm text-sm text-earth focus:outline-none focus:border-goldSoft transition-colors">
+                        <option value="todos">Todas las categorías</option>
+                        <option value="Servicios">Servicios Holísticos</option>
+                        <option value="Biocosmética">Biocosmética</option>
+                    </select>
+                </div>
+            </div>
+
+            <p id="mensaje-error-busqueda" class="mensaje-oculto mt-4 text-center text-sm text-earthLight italic">
+                No se encontraron elementos coincidentes.
+            </p>
+        </section>
+
+        <!-- Contenedor del Catálogo Dinámico (apilado verticalmente estilo Divi) -->
+        <section aria-labelledby="titulo-propuesta" class="space-y-6">
+            <div class="text-center">
+                <span class="text-xs uppercase tracking-[0.25em] text-goldSoft font-semibold">Catálogo</span>
+                <h2 id="titulo-propuesta" class="font-cinzel text-2xl sm:text-3xl text-earth mt-1">Nuestra Propuesta</h2>
+            </div>
+
+            <div id="contenedor-tarjetas" class="grid-tarjetas">
+                <!-- Las tarjetas se inyectan dinámicamente (y mantienen compatibilidad con js/catalogo.js si se usa) -->
+            </div>
+        </section>
+
+        <!-- Selección actual y persistencia -->
+        <section aria-labelledby="titulo-seleccion" class="glass-card rounded-3xl p-6 sm:p-10 space-y-6">
+            <div class="text-center">
+                <span class="text-xs uppercase tracking-[0.25em] text-goldSoft font-semibold">Tu Camino Elegido</span>
+                <h2 id="titulo-seleccion" class="font-cinzel text-2xl text-earth mt-1">Selección de Interés</h2>
+            </div>
+
+            <div id="lista-seleccionados" class="bg-cream/90 rounded-2xl p-5 border border-stoneWarm text-sm text-earth">
+                <p class="text-earthLight italic text-center">No hay elementos seleccionados.</p>
+            </div>
+
+            <div class="flex justify-center pt-1">
+                <a href="formulario.html"
+                   class="inline-flex items-center justify-center gap-2 bg-earth hover:bg-earthDark text-cream text-xs uppercase tracking-widest font-medium px-7 py-3.5 rounded-full transition-all shadow-sm hover:shadow">
+                    <span>Ir a completar inscripción</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de Página Elegante Unificado -->
+    <footer class="border-t border-goldSoft/25 bg-sand/50 py-10 px-4">
+        <div class="max-w-4xl mx-auto text-center space-y-4">
+            <p class="font-cinzel text-lg tracking-[0.2em] text-earth font-medium">FARO HOLÍSTICO</p>
+            <p class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-earthLight leading-loose">
+                Sesiones Individuales &bull; Terapias Holísticas &bull; Aromaterapia &bull; Biocosmética Natural &bull; Talleres
+            </p>
+            <div class="pt-3 flex flex-wrap items-center justify-center gap-6 text-xs text-earthLight">
+                <a href="mailto:faro.sanacion@gmail.com" class="hover:text-earth transition-colors">✉︎ faro.sanacion@gmail.com</a>
+                <span>&bull;</span>
+                <a href="https://www.instagram.com/faro_holistico/" target="_blank" rel="noopener noreferrer" class="hover:text-earth transition-colors">🅾 @faro_holistico</a>
+                <span>&bull;</span>
+                <a href="https://wa.me/5491166790489" target="_blank" rel="noopener noreferrer" class="hover:text-earth transition-colors">✆ 11-6679-0489</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const STORAGE_KEY = 'faro_holistico_seleccion';
+        let toastTimeout;
+
+        // Propuesta inicial adaptable (si más adelante definís tus ítems exactos o js/catalogo.js, podés reemplazar o ampliar este array)
+        const ITEMS_CATALOGO = [
+            {
+                id: 'terapias-holisticas',
+                titulo: 'Terapias Holísticas y Acompañamiento',
+                categoria: 'Servicios',
+                subtitulo: 'Sesiones individuales de armonización y calma',
+                descripcion: 'Espacios de escucha y regulación energética orientados al equilibrio emocional, mental y corporal en un entorno cuidado.',
+                modalidad: 'Presencial y Online'
+            },
+            {
+                id: 'aromaterapia-esencial',
+                titulo: 'Aromaterapia y Sinergias Botánicas',
+                categoria: 'Servicios',
+                subtitulo: 'Aceites esenciales, brumas y bienestar emocional',
+                descripcion: 'Acompañamiento aromático diseñado para favorecer el descanso, la serenidad y la conexión consciente con los ritmos diarios.',
+                modalidad: 'Asesoría personalizada'
+            },
+            {
+                id: 'biocosmetica-natural',
+                titulo: 'Biocosmética Natural Artesanal',
+                categoria: 'Biocosmética',
+                subtitulo: 'Fórmulas nobles para el cuidado respetuoso de la piel',
+                descripcion: 'Preparaciones elaboradas con ingredientes botánicos seleccionados para nutrir, proteger y acompañar el cuidado diario sin agresiones.',
+                modalidad: 'Elaboración artesanal'
+            },
+            {
+                id: 'cursos-talleres',
+                titulo: 'Cursos y Talleres de Formación',
+                categoria: 'Servicios',
+                subtitulo: 'Aprendizaje práctico y conciencia holística',
+                descripcion: 'Encuentros formativos para incorporar herramientas prácticas de bienestar, aromaterapia y cuidado natural paso a paso.',
+                modalidad: 'Talleres guiados'
+            }
+        ];
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            if (!toast || !toastMsg) return;
+
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2600);
+        }
+
+        function obtenerSeleccion() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function guardarSeleccion(lista) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+            } catch (e) {
+                // Ignorar si el almacenamiento no está disponible
+            }
+        }
+
+        function renderSeleccion() {
+            const contenedorSel = document.getElementById('lista-seleccionados');
+            if (!contenedorSel) return;
+
+            const seleccionados = obtenerSeleccion();
+            if (!seleccionados.length) {
+                contenedorSel.innerHTML = '<p class="text-earthLight italic text-center">No hay elementos seleccionados.</p>';
+                return;
+            }
+
+            contenedorSel.innerHTML = `
+                <ul class="divide-y divide-stoneWarm/70">
+                    ${seleccionados.map(item => `
+                        <li class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="font-medium text-earth">${item.titulo}</span>
+                                <span class="ml-2 text-[11px] uppercase tracking-wider text-earthLight">(${item.categoria})</span>
+                            </div>
+                            <button type="button" onclick="toggleSeleccion('${item.id}')"
+                                    class="text-xs text-earthLight hover:text-earthDark underline underline-offset-4 cursor-pointer shrink-0">
+                                Quitar
+                            </button>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+        }
+
+        function renderTarjetas(items) {
+            const contenedor = document.getElementById('contenedor-tarjetas');
+            const msgError = document.getElementById('mensaje-error-busqueda');
+            if (!contenedor) return;
+
+            const seleccionadosIds = obtenerSeleccion().map(s => s.id);
+
+            if (!items.length) {
+                contenedor.innerHTML = '';
+                if (msgError) msgError.classList.remove('mensaje-oculto');
+                return;
+            }
+
+            if (msgError) msgError.classList.add('mensaje-oculto');
+
+            contenedor.innerHTML = items.map(item => {
+                const estaSeleccionado = seleccionadosIds.includes(item.id);
+                return `
+                    <article class="tarjeta-catalogo glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="space-y-2.5 flex-1">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span class="text-[11px] uppercase tracking-[0.22em] font-semibold px-3 py-1 rounded-full bg-sand text-earth border border-goldSoft/35">
+                                    ${item.categoria}
+                                </span>
+                                <span class="text-xs text-earthLight font-medium">${item.modalidad}</span>
+                            </div>
+
+                            <h3 class="font-cinzel text-xl sm:text-2xl text-earth font-medium">
+                                ${item.titulo}
+                            </h3>
+
+                            <p class="font-serifElegant text-lg text-earthLight italic">
+                                ${item.subtitulo}
+                            </p>
+
+                            <p class="font-lora text-sm sm:text-base text-earth/90 leading-relaxed pt-1">
+                                ${item.descripcion}
+                            </p>
+                        </div>
+
+                        <div class="flex md:flex-col items-stretch sm:items-center md:items-end justify-between gap-3 shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-stoneWarm/70">
+                            <button type="button" onclick="toggleSeleccion('${item.id}')"
+                                    class="px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-medium transition-all cursor-pointer ${
+                                        estaSeleccionado
+                                            ? 'bg-earthDark text-goldGlow border border-goldSoft/60'
+                                            : 'bg-earth hover:bg-earthDark text-cream shadow-sm'
+                                    }">
+                                ${estaSeleccionado ? '✓ Seleccionado' : 'Agregar a interés'}
+                            </button>
+
+                            <a href="https://wa.me/5491166790489?text=${encodeURIComponent('Hola Faro Holístico, quisiera consultar sobre: ' + item.titulo)}"
+                               target="_blank" rel="noopener noreferrer"
+                               class="px-4 py-2 rounded-full text-xs font-medium bg-sand/80 hover:bg-sand text-earth border border-stoneWarm text-center transition-colors">
+                                Consultar
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function filtrarCatalogo() {
+            const inputBuscar = document.getElementById('input-buscar');
+            const selectCategoria = document.getElementById('select-categoria');
+
+            const texto = (inputBuscar ? inputBuscar.value : '').trim().toLowerCase();
+            const categoria = selectCategoria ? selectCategoria.value : 'todos';
+
+            const filtrados = ITEMS_CATALOGO.filter(item => {
+                const coincideCategoria = categoria === 'todos' || item.categoria === categoria;
+                const coincideTexto = !texto ||
+                    item.titulo.toLowerCase().includes(texto) ||
+                    item.subtitulo.toLowerCase().includes(texto) ||
+                    item.descripcion.toLowerCase().includes(texto) ||
+                    item.categoria.toLowerCase().includes(texto);
+
+                return coincideCategoria && coincideTexto;
+            });
+
+            renderTarjetas(filtrados);
+        }
+
+        function toggleSeleccion(id) {
+            const item = ITEMS_CATALOGO.find(i => i.id === id);
+            if (!item) return;
+
+            let actuales = obtenerSeleccion();
+            const existe = actuales.some(i => i.id === id);
+
+            if (existe) {
+                actuales = actuales.filter(i => i.id !== id);
+                showToast(`Quitado de tu selección: ${item.titulo}`);
+            } else {
+                actuales.push({ id: item.id, titulo: item.titulo, categoria: item.categoria });
+                showToast(`Agregado a tu selección: ${item.titulo}`);
+            }
+
+            guardarSeleccion(actuales);
+            renderSeleccion();
+            filtrarCatalogo();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputBuscar = document.getElementById('input-buscar');
+            const selectCategoria = document.getElementById('select-categoria');
+
+            if (inputBuscar) inputBuscar.addEventListener('input', filtrarCatalogo);
+            if (selectCategoria) selectCategoria.addEventListener('change', filtrarCatalogo);
+
+            renderTarjetas(ITEMS_CATALOGO);
+            renderSeleccion();
+        });
+    </script>
+</body>
+</html>

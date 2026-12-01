@@ -1,68 +1,193 @@
 <!DOCTYPE html>
-<html lang="es-AR">
+<html lang="es-AR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cursos y Productos - El Faro Holístico</title>
+    <title>Cursos y Productos | Faro Holístico</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Cinzel, Lora & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Hoja de estilos externa -->
     <link rel="stylesheet" href="css/estilo.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF6F0',
+                        sand: '#EFE6D8',
+                        stoneWarm: '#E4D8C5',
+                        earth: '#5C432E',
+                        earthDark: '#3E2B1C',
+                        earthLight: '#8A6D53',
+                        goldSoft: '#C59B5F',
+                        goldGlow: '#E6C994',
+                        seaMist: '#DCE4E2'
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        serifElegant: ['Cormorant Garamond', 'serif'],
+                        lora: ['Lora', 'serif'],
+                        sansClean: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
-    <header class="encabezado">
-        <div class="logo-titulo">
-            <img src="img/file.svg" alt="Logo El Faro Holístico" class="logo">
-            <h1>FARO HOLISTICO</h1>
-            <h1>Servicios y Biocosmética</h1>
+<body class="stone-texture min-h-screen flex flex-col justify-between selection:bg-goldSoft/30 selection:text-earthDark">
+
+    <!-- Notificación Flotante (Toast) -->
+    <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-earthDark text-cream px-5 py-3 rounded-full shadow-xl border border-goldSoft/40 flex items-center gap-2.5 text-sm font-medium">
+            <svg class="w-4 h-4 text-goldGlow shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span id="toast-message">Selección actualizada</span>
         </div>
-        <nav class="botonera">
-            <ul>
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="historia.html">Historia</a></li>
-                <li><a href="catalogo.html" class="activo">Productos</a></li>
-                <li><a href="formulario.html">Formulario</a></li>
-            </ul>
-        </nav>
-    </header>
+    </div>
 
-    <main class="contenedor-principal">
-        
-        <!-- Sección de Búsqueda y Filtros (Punto C de la consigna) -->
-        <section class="seccion-busqueda">
-            <h2>Buscador y Filtros</h2>
-            <div class="controles-filtro">
-                <input type="text" id="input-buscar" placeholder="Buscar servicio, producto o curso...">
-                <select id="select-categoria">
-                    <option value="todos">Todas las categorías</option>
-                    <option value="Servicios">Servicios Holísticos</option>
-                    <option value="Biocosmética">Biocosmética</option>
-                </select>
+    <!-- Barra de Navegación Minimalista Unificada -->
+    <nav class="sticky top-0 z-40 bg-cream/85 backdrop-blur-md border-b border-goldSoft/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2.5 group">
+                <svg class="w-7 h-7 text-earth transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none">
+                    <path d="M32 6L33.5 11M22 10L25 14M42 10L39 14M16 18L21 20M48 18L43 20" stroke="#C59B5F" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M27 42L29 22H35L37 42H27Z" fill="#EFE6D8" stroke="#5C432E" stroke-width="2"/>
+                    <rect x="28" y="16" width="8" height="6" rx="1" fill="#E6C994" stroke="#5C432E" stroke-width="1.8"/>
+                    <path d="M26 16L32 10L38 16H26Z" fill="#5C432E"/>
+                    <path d="M32 38C28 43 27 49 32 54C37 49 36 43 32 38Z" fill="#FAF6F0" stroke="#5C432E" stroke-width="1.8"/>
+                    <path d="M26 42C20 44 18 49 23 54C27 53 30 49 32 54" stroke="#5C432E" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M38 42C44 44 46 49 41 54C37 53 34 49 32 54" stroke="#5C432E" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span class="font-cinzel text-sm sm:text-base tracking-widest font-semibold text-earth">FARO HOLÍSTICO</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-7 text-xs uppercase tracking-widest font-medium text-earthLight">
+                <a href="index.html" class="hover:text-earth transition-colors">Inicio</a>
+                <a href="index.html#historia" class="hover:text-earth transition-colors">Historia</a>
+                <a href="catalogo.html" class="text-earth font-semibold border-b border-goldSoft pb-0.5 transition-colors">Productos</a>
+                <a href="formulario.html" class="hover:text-earth transition-colors">Formulario</a>
             </div>
-            <p id="mensaje-error-busqueda" class="mensaje-oculto">No se encontraron elementos coincidentes.</p>
+
+            <div class="flex items-center gap-2">
+                <a href="https://wa.me/5491166790489?text=Hola%20Faro%20Hol%C3%ADstico%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 bg-earth hover:bg-earthDark text-cream text-xs uppercase tracking-wider font-medium px-4 py-2.5 rounded-full transition-all shadow-sm hover:shadow">
+                    <span>WhatsApp</span>
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                </a>
+
+                <a href="https://www.instagram.com/faro_holistico/" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 bg-earth hover:bg-earthDark text-cream text-xs uppercase tracking-wider font-medium px-4 py-2.5 rounded-full transition-all shadow-sm hover:shadow">
+                    <span class="hidden sm:inline">Instagram</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="catalogo-principal" class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-16 sm:pt-12 sm:pb-24 space-y-12 sm:space-y-16">
+
+        <!-- Cabecera -->
+        <header class="text-center space-y-3 animate-fade-up">
+            <span class="text-xs uppercase tracking-[0.28em] text-goldSoft font-semibold">Servicios y Biocosmética</span>
+            <h1 class="font-cinzel text-3xl sm:text-5xl font-medium tracking-[0.12em] text-earth">
+                CURSOS Y PRODUCTOS
+            </h1>
+            <p class="font-serifElegant text-lg sm:text-xl text-earthLight italic max-w-2xl mx-auto">
+                “Propuestas holísticas, formulaciones naturales y encuentros formativos concebidos con cuidado artesanal.”
+            </p>
+        </header>
+
+        <!-- Sección de Búsqueda y Filtros -->
+        <section aria-labelledby="titulo-buscador" class="glass-card rounded-3xl p-6 sm:p-8">
+            <div class="text-center mb-5">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-earthLight font-semibold">Explorar Propuesta</span>
+                <h2 id="titulo-buscador" class="font-cinzel text-xl sm:text-2xl text-earth mt-1">Buscador y Filtros</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+                <div class="sm:col-span-7">
+                    <label for="input-buscar" class="sr-only">Buscar servicio, producto o curso</label>
+                    <input type="text" id="input-buscar" placeholder="Buscar servicio, producto o curso..."
+                           class="w-full px-4 py-3 rounded-2xl bg-cream/90 border border-stoneWarm text-sm text-earth placeholder:text-earthLight/70 focus:outline-none focus:border-goldSoft transition-colors">
+                </div>
+                <div class="sm:col-span-5">
+                    <label for="select-categoria" class="sr-only">Filtrar por categoría</label>
+                    <select id="select-categoria"
+                            class="w-full px-4 py-3 rounded-2xl bg-cream/90 border border-stoneWarm text-sm text-earth focus:outline-none focus:border-goldSoft transition-colors">
+                        <option value="todos">Todas las categorías</option>
+                        <option value="Servicios">Servicios Holísticos</option>
+                        <option value="Biocosmética">Biocosmética</option>
+                    </select>
+                </div>
+            </div>
+
+            <p id="mensaje-error-busqueda" class="mensaje-oculto mt-4 text-center text-sm text-earthLight italic">
+                No se encontraron elementos coincidentes.
+            </p>
         </section>
 
-        <!-- Contenedor del Catálogo Dinámico (Punto B - DOM) -->
-        <section class="seccion-catalogo">
-            <h2>Nuestra Propuesta</h2>
+        <!-- Contenedor del Catálogo Dinámico -->
+        <section aria-labelledby="titulo-propuesta" class="space-y-6">
+            <div class="text-center">
+                <span class="text-xs uppercase tracking-[0.25em] text-goldSoft font-semibold">Catálogo</span>
+                <h2 id="titulo-propuesta" class="font-cinzel text-2xl sm:text-3xl text-earth mt-1">Nuestra Propuesta</h2>
+            </div>
+
             <div id="contenedor-tarjetas" class="grid-tarjetas">
-                <!-- Las tarjetas se inyectan dinámicamente desde catalogo.js -->
+                <!-- Tarjetas inyectadas por JS -->
             </div>
         </section>
 
-        <!-- Selección actual y persistencia (Punto D - localStorage) -->
-        <section class="seccion-seleccion">
-            <h3>Selección de Interés</h3>
-            <div id="lista-seleccionados">
-                <p>No hay elementos seleccionados.</p>
+        <!-- Selección actual y persistencia -->
+        <section aria-labelledby="titulo-seleccion" class="glass-card rounded-3xl p-6 sm:p-10 space-y-6">
+            <div class="text-center">
+                <span class="text-xs uppercase tracking-[0.25em] text-goldSoft font-semibold">Tu Camino Elegido</span>
+                <h2 id="titulo-seleccion" class="font-cinzel text-2xl text-earth mt-1">Selección de Interés</h2>
             </div>
-            <a href="inscripcion.html" class="btn-ir-formulario">Ir a completar inscripción</a>
+
+            <div id="lista-seleccionados" class="bg-cream/90 rounded-2xl p-5 border border-stoneWarm text-sm text-earth">
+                <p class="text-earthLight italic text-center">No hay elementos seleccionados.</p>
+            </div>
+
+            <div class="flex justify-center pt-1">
+                <a href="formulario.html"
+                   class="inline-flex items-center justify-center gap-2 bg-earth hover:bg-earthDark text-cream text-xs uppercase tracking-widest font-medium px-7 py-3.5 rounded-full transition-all shadow-sm hover:shadow">
+                    <span>Ir a completar Formulario</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                    </svg>
+                </a>
+            </div>
         </section>
 
     </main>
 
-    <footer class="pie-pagina">
-        <p>Creación Lord Sgon &copy; 2026 - El Faro Holístico</p>
+    <!-- Pie de Página Elegante Unificado -->
+    <footer class="border-t border-goldSoft/25 bg-sand/50 py-10 px-4">
+        <div class="max-w-4xl mx-auto text-center space-y-4">
+            <p class="font-cinzel text-lg tracking-[0.2em] text-earth font-medium">FARO HOLÍSTICO</p>
+            <p class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-earthLight leading-loose">
+                Sesiones Individuales &bull; Terapias Holísticas &bull; Aromaterapia &bull; Biocosmética Natural &bull; Talleres
+            </p>
+            <div class="pt-3 flex flex-wrap items-center justify-center gap-6 text-xs text-earthLight">
+                <a href="mailto:faro.sanacion@gmail.com" class="hover:text-earth transition-colors">✉︎ faro.sanacion@gmail.com</a>
+                <span>&bull;</span>
+                <a href="https://www.instagram.com/faro_holistico/" target="_blank" rel="noopener noreferrer" class="hover:text-earth transition-colors">🅾 @faro_holistico</a>
+                <span>&bull;</span>
+                <a href="https://wa.me/5491166790489" target="_blank" rel="noopener noreferrer" class="hover:text-earth transition-colors">✆ 11-6679-0489</a>
+            </div>
+        </div>
     </footer>
-
-    <!-- Script del Catálogo -->
-    <script src="js/catalogo.js"></script>
+<script src="js/catalogo--.js"></script>
 </body>
 </html>

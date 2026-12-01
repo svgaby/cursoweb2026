@@ -1,137 +1,192 @@
 <!DOCTYPE html>
-<html lang="es-AR">
-
+<html lang="es-AR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulario de Compradores - El Faro Holístico</title>
+    <title>Formulario de Compradores | Faro Holístico</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Cinzel, Lora & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Hoja de estilos externa -->
     <link rel="stylesheet" href="css/estilo.css">
-    <style>
-        .campo {
-            margin-bottom: 15px;
-        }
 
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 5px;
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF6F0',
+                        sand: '#EFE6D8',
+                        stoneWarm: '#E4D8C5',
+                        earth: '#5C432E',
+                        earthDark: '#3E2B1C',
+                        earthLight: '#8A6D53',
+                        goldSoft: '#C59B5F',
+                        goldGlow: '#E6C994',
+                        seaMist: '#DCE4E2'
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        serifElegant: ['Cormorant Garamond', 'serif'],
+                        lora: ['Lora', 'serif'],
+                        sansClean: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
         }
-
-        input,
-        select,
-        textarea {
-            width: 100%;
-            padding: 8px;
-            box-sizing: border-box;
-        }
-
-        .error {
-            color: #d93025;
-            font-size: 0.85em;
-            margin-top: 4px;
-            display: block;
-        }
-
-        .exito {
-            color: #188038;
-            font-weight: bold;
-            margin-top: 15px;
-        }
-
-        button {
-            padding: 10px 15px;
-            background-color: #2e7d32;
-            color: white;
-            border: none;
-            cursor: pointer;
-            font-size: 1em;
-        }
-
-        button:hover {
-            background-color: #1b5e20;
-        }
-    </style>
+    </script>
 </head>
+<body class="stone-texture min-h-screen flex flex-col justify-between selection:bg-goldSoft/30 selection:text-earthDark">
 
-<body>
-    <header class="encabezado">
-        <div class="logo-titulo">
-            <img src="img/file.svg" alt="Logo El Faro Holístico" class="logo">
-            <h1>FARO HOLISTICO</h1>
-            <h1>Servicios y Biocosmética</h1>
+    <!-- Barra de Navegación Minimalista Unificada -->
+    <nav class="sticky top-0 z-40 bg-cream/85 backdrop-blur-md border-b border-goldSoft/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2.5 group">
+                <svg class="w-7 h-7 text-earth transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none">
+                    <path d="M32 6L33.5 11M22 10L25 14M42 10L39 14M16 18L21 20M48 18L43 20" stroke="#C59B5F" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M27 42L29 22H35L37 42H27Z" fill="#EFE6D8" stroke="#5C432E" stroke-width="2"/>
+                    <rect x="28" y="16" width="8" height="6" rx="1" fill="#E6C994" stroke="#5C432E" stroke-width="1.8"/>
+                    <path d="M26 16L32 10L38 16H26Z" fill="#5C432E"/>
+                    <path d="M32 38C28 43 27 49 32 54C37 49 36 43 32 38Z" fill="#FAF6F0" stroke="#5C432E" stroke-width="1.8"/>
+                    <path d="M26 42C20 44 18 49 23 54C27 53 30 49 32 54" stroke="#5C432E" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M38 42C44 44 46 49 41 54C37 53 34 49 32 54" stroke="#5C432E" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span class="font-cinzel text-sm sm:text-base tracking-widest font-semibold text-earth">FARO HOLÍSTICO</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-7 text-xs uppercase tracking-widest font-medium text-earthLight">
+                <a href="index.html" class="hover:text-earth transition-colors">Inicio</a>
+                <a href="index.html#historia" class="hover:text-earth transition-colors">Historia</a>
+                <a href="catalogo.html" class="hover:text-earth transition-colors">Productos</a>
+                <a href="formulario.html" class="text-earth font-semibold border-b border-goldSoft pb-0.5 transition-colors">Formulario</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <a href="https://wa.me/5491166790489?text=Hola%20Faro%20Hol%C3%ADstico%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 bg-earth hover:bg-earthDark text-cream text-xs uppercase tracking-wider font-medium px-4 py-2.5 rounded-full transition-all shadow-sm hover:shadow">
+                    <span>WhatsApp</span>
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                </a>
+
+                <a href="https://www.instagram.com/faro_holistico/" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 bg-earth hover:bg-earthDark text-cream text-xs uppercase tracking-wider font-medium px-4 py-2.5 rounded-full transition-all shadow-sm hover:shadow">
+                    <span class="hidden sm:inline">Instagram</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                    </svg>
+                </a>
+            </div>
         </div>
+    </nav>
 
-        <nav class="botonera">
-            <ul>
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="historia.html">Historia</a></li>
-                <li><a href="catalogo.html" class="activo">Productos</a></li>
-                <li><a href="formulario.html">Formulario</a></li>
-            </ul>
-        </nav>
-    </header>
+    <main id="formulario-principal" class="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-16 sm:pt-12 sm:pb-24 space-y-10">
 
-    <h2>Registro de Compradores</h2>
+        <!-- Cabecera estructurada -->
+        <header class="text-center space-y-3 animate-fade-up">
+            <span class="text-xs uppercase tracking-[0.28em] text-goldSoft font-semibold">Servicios y Biocosmética</span>
+            <h1 class="font-cinzel text-3xl sm:text-5xl font-medium tracking-[0.12em] text-earth">
+                REGISTRO DE COMPRADORES
+            </h1>
+            <p class="font-serifElegant text-lg sm:text-xl text-earthLight italic max-w-xl mx-auto">
+                “Completá tus datos para coordinar tu sesión, curso o pedido de biocosmética natural.”
+            </p>
+        </header>
 
-    <form id="form-comprador" novalidate method="post" action="/api/inscripcion">
-        <div class="campo">
-            <label for="nombre">Nombre completo *</label>
-            <input  name="nombre" type="text" id="nombre" placeholder="Ej: María Pérez">
-            <span class="error" id="error-nombre"></span>
+        <!-- Tarjeta contenedora del formulario -->
+        <section aria-labelledby="titulo-formulario" class="glass-card rounded-3xl p-6 sm:p-10">
+            <div class="text-center mb-7 pb-4 border-b border-stoneWarm/80">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-earthLight font-semibold">Datos de Pedido</span>
+                <h2 id="titulo-formulario" class="font-cinzel text-xl sm:text-2xl text-earth mt-1">Formulario de Contacto y Reserva</h2>
+            </div>
+
+            <form id="form-comprador" novalidate method="post" action="/api/inscripcion">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5">
+                    <div class="campo sm:col-span-2">
+                        <label for="nombre">Nombre completo *</label>
+                        <input name="nombre" type="text" id="nombre" placeholder="Ej: María Pérez">
+                        <span class="error" id="error-nombre"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="dni">DNI *</label>
+                        <input name="dni" type="text" id="dni" placeholder="Solo números, sin puntos (Ej: 35123456)">
+                        <span class="error" id="error-dni"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="fechaNacimiento">Fecha de nacimiento *</label>
+                        <input name="fechaNacimiento" type="date" id="fechaNacimiento">
+                        <span class="error" id="error-fecha"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">Correo electrónico *</label>
+                        <input name="email" type="email" id="email" placeholder="ejemplo@correo.com">
+                        <span class="error" id="error-email"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefono">Teléfono *</label>
+                        <input name="telefono" type="tel" id="telefono" placeholder="Ej: 1123456789">
+                        <span class="error" id="error-telefono"></span>
+                    </div>
+
+                    <div class="campo sm:col-span-2">
+                        <label for="domicilio">Domicilio *</label>
+                        <input name="domicilio" type="text" id="domicilio" placeholder="Calle, número, localidad">
+                        <span class="error" id="error-domicilio"></span>
+                    </div>
+
+                    <div class="campo sm:col-span-2">
+                        <label for="productoServicio">Productos y Servicios *</label>
+                        <select name="productoServicio" id="productoServicio">
+                            <option value="">-- Seleccione una opción --</option>
+                            <option value="Sesión de Reiki Integral">Sesión de Reiki Integral (Servicio)</option>
+                            <option value="Spray Áurico de Limpieza">Spray Áurico de Limpieza (Biocosmética)</option>
+                            <option value="Escaneo con Péndulo Hebreo">Escaneo con Péndulo Hebreo (Servicio)</option>
+                            <option value="Bálsamo Herbal Natural">Bálsamo Herbal Natural (Biocosmética)</option>
+                        </select>
+                        <span class="error" id="error-producto"></span>
+                    </div>
+
+                    <div class="campo sm:col-span-2">
+                        <label for="comentarios">Comentarios (Opcional)</label>
+                        <textarea name="comentarios" id="comentarios" rows="3" placeholder="Aclaraciones sobre envío, horarios, etc."></textarea>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex justify-center sm:justify-start">
+                    <button type="submit" class="btn-enviar-pedido">Enviar Pedido</button>
+                </div>
+
+                <div id="mensaje-final" class="exito"></div>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Pie de Página Elegante Unificado -->
+    <footer class="border-t border-goldSoft/25 bg-sand/50 py-10 px-4">
+        <div class="max-w-4xl mx-auto text-center space-y-4">
+            <p class="font-cinzel text-lg tracking-[0.2em] text-earth font-medium">FARO HOLÍSTICO</p>
+            <p class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-earthLight leading-loose">
+                Sesiones Individuales &bull; Terapias Holísticas &bull; Aromaterapia &bull; Biocosmética Natural &bull; Talleres
+            </p>
+            <div class="pt-3 flex flex-wrap items-center justify-center gap-6 text-xs text-earthLight">
+                <a href="mailto:faro.sanacion@gmail.com" class="hover:text-earth transition-colors">✉︎ faro.sanacion@gmail.com</a>
+                <span>&bull;</span>
+                <a href="https://www.instagram.com/faro_holistico/" target="_blank" rel="noopener noreferrer" class="hover:text-earth transition-colors">🅾 @faro_holistico</a>
+                <span>&bull;</span>
+                <a href="https://wa.me/5491166790489" target="_blank" rel="noopener noreferrer" class="hover:text-earth transition-colors">✆ 11-6679-0489</a>
+            </div>
         </div>
-
-        <div class="campo">
-            <label for="dni">DNI *</label>
-            <input name="dni" type="text" id="dni" placeholder="Solo números, sin puntos (Ej: 35123456)">
-            <span class="error" id="error-dni"></span>
-        </div>
-
-        <div class="campo">
-            <label for="fechaNacimiento">Fecha de nacimiento *</label>
-            <input name="fechaNacimiento" type="date" id="fechaNacimiento">
-            <span class="error" id="error-fecha"></span>
-        </div>
-
-        <div class="campo">
-            <label for="email">Correo electrónico *</label>
-            <input name="email" type="email" id="email" placeholder="ejemplo@correo.com">
-            <span class="error" id="error-email"></span>
-        </div>
-
-        <div class="campo">
-            <label for="telefono">Teléfono *</label>
-            <input name="telefono" type="tel" id="telefono" placeholder="Ej: 1123456789">
-            <span class="error" id="error-telefono"></span>
-        </div>
-
-        <div class="campo">
-            <label for="domicilio">Domicilio *</label>
-            <input name="domicilio" type="text" id="domicilio" placeholder="Calle, número, localidad">
-            <span class="error" id="error-domicilio"></span>
-        </div>
-
-        <div class="campo">
-            <label for="productoServicio">Productos y Servicios *</label>
-            <select name="productoServicio" id="productoServicio">
-                <option value="">-- Seleccione una opción --</option>
-                <option value="Sesión de Reiki Integral">Sesión de Reiki Integral (Servicio)</option>
-                <option value="Spray Áurico de Limpieza">Spray Áurico de Limpieza (Biocosmética)</option>
-                <option value="Escaneo con Péndulo Hebreo">Escaneo con Péndulo Hebreo (Servicio)</option>
-                <option value="Bálsamo Herbal Natural">Bálsamo Herbal Natural (Biocosmética)</option>
-            </select>
-            <span class="error" id="error-producto"></span>
-        </div>
-
-        <div class="campo">
-            <label for="comentarios">Comentarios (Opcional)</label>
-            <textarea name="comentarios" id="comentarios" rows="3" placeholder="Aclaraciones sobre envío, horarios, etc."></textarea>
-        </div>
-
-        <button type="submit">Enviar Pedido</button>
-        <div id="mensaje-final" class="exito"></div>
-    </form>
+    </footer>
 
     <script src="js/validacion.js"></script>
 </body>
-
 </html>

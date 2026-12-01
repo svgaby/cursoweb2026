@@ -8,7 +8,7 @@ import inscripcionRoutes from "./src/routes/inscripcion.routes.js";
 
 const app = express();
 const limitador = rateLimit({
-windowMs: 10*60*1000,  // valor seria 1hs para que cierre seccion
+windowMs: 10*60*1000,  // valor seria 10mi para que cierre seccion
 limit: 300,
 standardHeaders: true,
 legacyHeaders: false,
